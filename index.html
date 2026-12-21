@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upendra Yanamandra</title>
+<meta name="claude:search" content="A personal academic website for a computer vision and machine learning researcher, with research projects, publications, industry experience and news. The top of the page is an interactive camera simulator that switches between an RGB camera with exposure, gain and noise controls and a lensless camera that blurs the photo through a mask and reconstructs it under the cursor. Deep blue design with looping project animations, like a researcher's homepage or portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark!important;--bg:#0b0b0c;--deep:#141415;--panel:#1b1b1d;--line:#2d2c2e;--ink:#f3f1f1;--dim:#a9a5a7;--sky:#ef3b4f;--pink:#c41230}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Courier Prime","Courier New",monospace,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky);text-underline-offset:3px}a:hover{color:#ff7a86}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700}
+h1,h2{font-family:"Courier Prime","Courier New",monospace}
+h2{font-size:clamp(30px,4vw,44px);font-weight:300;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script>try{if(localStorage.getItem('theme')==='light')document.body.classList.add('light')}catch(e){}</script>
+<style>
+body.light{--bg:#fff;--deep:#f6f4f4;--panel:#efecec;--line:#e2dcdd;--ink:#161416;--dim:#5d585a;--sky:#c41230;--pink:#c41230;color-scheme:light}
+body.light a:hover{color:#8c0b22}
+body.light nav{background:rgba(255,255,255,.92)}
+body.light .affs .lg img[src$="logo_iisc.png"],body.light .affs .lg img[src$="logo_iiith.png"]{filter:brightness(0)}
+body.light .affs .lg img[src$="logo_hpe.png"]{filter:invert(1) hue-rotate(180deg)}
+nav .theme{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px "Courier Prime","Courier New",monospace,sans-serif;cursor:pointer}
+nav .theme:hover{border-color:var(--sky);color:var(--sky)}
+</style>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav .me{font-weight:700;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap}nav .me{display:none}nav .links{flex-wrap:nowrap;overflow-x:auto;width:100%}nav .links a{flex:none}}
+nav .links a{color:var(--dim);text-decoration:none;font-size:15px;padding:8px 0}
+nav .links a:hover{color:var(--pink)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@500&family=Noto+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+.motto{padding:16px 0 18px;text-align:center}
+.motto .rb{height:2px;max-width:520px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--sky) 30%,var(--pink) 70%,transparent)}
+.motto .ta{font:500 clamp(17px,1.9vw,22px)/1.4 "Noto Serif Tamil",serif;color:var(--ink);margin:14px 0 2px}
+.motto .en{font:italic clamp(16px,1.7vw,20px)/1.4 "Noto Serif",Georgia,serif;color:var(--ink);margin:10px 0 2px}
+.motto .by{font:13px/1.4 "Noto Serif",Georgia,serif;color:var(--sky);margin:0}
+.motto .by.t{font-family:"Noto Serif Tamil",serif}
+.motto .q{max-width:620px;margin:0 auto 14px}
+.motto .q .by{text-align:right}
+</style>
+<div class="motto" lang="ta"><div class="wrap">
+  <div class="rb"></div>
+  <div class="q">
+    <p class="ta">யாதும் ஊரே யாவரும் கேளிர்.</p>
+    <p class="by t">— கணியன் பூங்குன்றனார், புறநானூறு 192</p>
+    <p class="en" lang="en">To us all towns are one, all men our kin.</p>
+    <p class="by" lang="en">— Kaṇiyaṉ Pūṅguṉṟaṉār, Puṟanāṉūṟu (“400 Poems of the Puram”) 192</p>
+  </div>
+  <div class="rb"></div>
+</div></div>
+<nav><div class="wrap">
+  <a class="me" href="#home">About me</a>
+  <div class="links"><a href="#research">Projects</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#news">News</a><a href="assets/cv.pdf">CV</a><a href="#contact">Contact</a></div>
+  <button class="theme" id="themeBtn" type="button" aria-label="Switch between dark and bright mode">Bright</button>
+</div></nav>
+<script>
+(function(){const b=document.getElementById('themeBtn'),s=()=>{const l=document.body.classList.contains('light');b.textContent=l?'Dark':'Bright';b.setAttribute('aria-pressed',l)};s();
+b.addEventListener('click',()=>{const l=document.body.classList.toggle('light');try{localStorage.setItem('theme',l?'light':'dark')}catch(e){}s()})})();
+</script>
+
+<style>
+.hero{padding:40px 0 56px;border:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);grid-template-areas:"cam top" "cam bio";grid-template-rows:auto 1fr;column-gap:44px;align-items:start}
+.top{grid-area:top}.bioc{grid-area:bio}.cam{grid-area:cam}
+@media(max-width:900px){.hero .wrap{column-gap:24px;grid-template-columns:minmax(0,270px) minmax(0,1fr)}.cam{padding:12px}.cam .ctl{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.5em;gap:8px;font-size:14px}}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "cam" "bio"}.cam{margin:0 auto 28px;width:100%;max-width:460px}}
+.hero h1{font-size:clamp(38px,5.4vw,58px);font-weight:300;letter-spacing:-.02em;margin-top:8px}
+.role{color:var(--dim);font-size:18px;margin:14px 0 22px}
+.role b{color:var(--ink);font-weight:600}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;background:var(--panel)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:hover{border-color:var(--sky);color:var(--sky)}
+.btn.main:hover{background:#8c0b22;border-color:#8c0b22;color:#fff}
+.bio p{margin:0 0 14px;max-width:none}
+.open{border-left:3px solid var(--pink);padding:10px 16px;background:var(--deep);margin:18px 0;border-radius:0 10px 10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.aff{margin-top:22px}.aff h3{font-size:15px;font-weight:600;color:var(--dim);margin-bottom:10px}
+.aff ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.aff ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.aff li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:13px;color:var(--dim);line-height:1.3}
+.aff .logo{width:100%;height:64px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;padding:8px;color:#0a2540;font-weight:700;font-size:20px}
+.aff .logo img{max-width:100%;max-height:100%;object-fit:contain}
+.aff b{color:var(--ink);font-weight:600}
+.chips span{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--dim)}
+/* camera */
+.cam{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:14px;position:sticky;top:76px}
+@media(max-width:640px){.cam{position:static}}
+.modes{display:flex;gap:8px;margin-bottom:12px}
+.modes button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:600 16px "Courier Prime","Courier New",monospace,sans-serif;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--bg)}
+.stage{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:3/4;max-width:210px;margin:0 auto}
+.stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.tag{position:absolute;left:10px;top:10px;font-size:13px;background:rgba(0,0,0,.65);padding:3px 10px;border-radius:999px;color:#fff;pointer-events:none}
+.busy{position:absolute;right:10px;top:10px;font-size:13px;color:var(--sky);pointer-events:none}
+.panel{margin-top:14px}
+.panel h3{font-size:16px;margin-bottom:10px;font-weight:600}
+.ctl{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 5em;gap:8px;align-items:center;font-size:14px;color:var(--dim);margin:6px 0}
+.ctl output{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--pink);height:32px}
+select{font:16px "Courier Prime","Courier New",monospace,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 10px}
+.presets{display:flex;gap:8px;margin-bottom:8px}
+.presets button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px "Courier Prime","Courier New",monospace,sans-serif;cursor:pointer}
+.presets button:hover{border-color:var(--sky)}
+.hint{font-size:13px;color:var(--dim);margin:8px 0 0}
+.ptog{display:block;width:100%;margin-top:12px;min-height:40px;padding:6px 10px;line-height:1.3;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:600 15px "Courier Prime","Courier New",monospace,sans-serif;cursor:pointer}
+.ptog:hover,.ptog[aria-expanded=true]{border-color:var(--sky);color:var(--sky)}
+</style>
+<header class="hero" id="home"><div class="wrap">
+  <div class="top">
+    <h1>Upendra Yanamandra</h1>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500&family=Noto+Sans+Telugu:wght@500&family=Noto+Sans+Devanagari:wght@500&display=swap" rel="stylesheet">
+    <p class="alt" style="margin:10px 0 0;font:500 clamp(15px,1.6vw,18px)/1.5 'Noto Sans Tamil','Noto Sans Telugu','Noto Sans Devanagari',sans-serif;color:var(--sky)"><span lang="te">ఉపేంద్ర</span> <small style="font:400 13px 'Courier Prime',sans-serif;color:var(--dim)">(Telugu)</small> <span style="color:var(--dim)">/</span> <span lang="ta">உபேந்திர</span> <small style="font:400 13px 'Courier Prime',sans-serif;color:var(--dim)">(Tamil)</small> <span style="color:var(--dim)">/</span> <span lang="sa">उपेन्द्र</span> <small style="font:400 13px 'Courier Prime',sans-serif;color:var(--dim)">(Hindi / Sanskrit)</small></p>
+    <div class="btns" style="margin-top:20px">
+      <a class="btn main" href="mailto:uyanaman@andrew.cmu.edu">Email</a>
+      <a class="btn" href="assets/cv.pdf">CV</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=Pi2pDMUAAAAJ&amp;hl=en">Scholar</a>
+      <a class="btn" href="https://github.com/UpendraVishwanathYS">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/upendra-vishwanath">LinkedIn</a>
+    </div>
+  </div>
+  <div class="bioc">
+    <div class="bio">
+      <p>I am an M.S. student in <a href="https://www.ece.cmu.edu">Electrical and Computer Engineering</a> at Carnegie Mellon University, and a Graduate Research Assistant in the <a href="https://users.ece.cmu.edu/~saswin/">Image Sciences Lab</a> advised by <a href="https://users.ece.cmu.edu/~saswin/">Aswin C. Sankaranarayanan</a>.</p>
+      <p>I'm broadly interested in applied machine learning, optics, computer vision and signal processing, with applications in robotics, extended reality (XR), digital imaging, healthcare, autonomous driving and manufacturing. My work spans applying ML to modalities like images, speech and language, and RF/radar signals. I also enjoy exploring different sensors, signals and systems, such as event cameras, SPADs, light field cameras and acoustic sensors.</p>
+      <p>Previously, I spent three years as a Data Scientist at <a href="https://www.hpe.com">Hewlett Packard Enterprise</a>, building computer vision systems to enhance supply-chain security. I spent summer '22 at the <a href="https://iisc.ac.in">Indian Institute of Science</a>, where I worked with <a href="https://ee.iisc.ac.in/prasanta-kumar-ghosh/">Prof. Prasanta Kumar Ghosh</a> on dysarthric speech information processing. For my undergraduate thesis, I was advised by <a href="https://scholar.google.com/citations?user=fEOnODMAAAAJ&amp;hl=en">Prof. S. Esakkirajan</a> and <a href="https://people.iiti.ac.in/~pachori/">Prof. Ram Bilas Pachori</a> on applications of time-frequency analysis in electrical power systems.</p>
+    </div>
+    <div class="open"><b>Open to Summer 2027 internships</b> in data science, ML engineering and 2D/3D computer vision.</div>
+    <div class="chips"><span>Computer vision</span><span>On-device ML</span><span>Wireless sensing</span><span>Multi-modal ML</span><span>Data science</span></div>
+    <div class="affs" id="affiliations"><h3>Affiliations</h3><ul>
+      <li><div class="lg"><img src="assets/logo_iisc.png" alt="Indian Institute of Science"></div><b>Summer Intern</b><span>IISc · Jul 2022 – Dec 2022</span></li>
+      <li><div class="lg"><img src="assets/logo_iiith.png" alt="International Institute of Information Technology Hyderabad"></div><b>Research Collaborator</b><span>IIIT Hyderabad</span></li>
+      <li><div class="lg"><img src="assets/logo_hpe.png" alt="Hewlett Packard Enterprise" style="max-height:30px"></div><b>Data Scientist</b><span>HPE · 2023 – 2026</span></li>
+      <li><div class="lg"><img src="assets/logo_cmu.png" alt="Carnegie Mellon University"></div><b>M.S. ECE Student</b><span>CMU · 2026 – Present</span></li>
+    </ul></div>
+  </div>
+
+  <div class="cam" aria-label="Interactive camera simulator">
+    <div class="modes" role="group" aria-label="Camera mode">
+      <button id="mVis" aria-pressed="true">👁️ RGB</button>
+      <button id="mLen" aria-pressed="false">🔬 Lensless</button>
+    </div>
+    <div class="stage"><canvas id="cv" width="288" height="384"></canvas><span class="tag" id="tag">RGB</span><span class="busy" id="busy"></span></div>
+
+    <button class="ptog" id="pTog" type="button" aria-expanded="false" aria-controls="params">Play with parameters</button>
+    <div id="params" hidden>
+    <div class="panel" id="pVis">
+      <h3>📷 RGB Camera Controls</h3>
+      <div class="presets"><button id="noisy">Noisy Preset</button><button id="clean">Clean Preset</button></div>
+      <label class="ctl">Exposure Time<input type="range" id="exp" min="1" max="100" step="1" value="28"><output id="oExp"></output></label>
+      <label class="ctl">Gain / ISO<input type="range" id="iso" min="100" max="3200" step="50" value="100"><output id="oIso"></output></label>
+      <label class="ctl">Read Noise<input type="range" id="rn" min="0" max="20" step="0.1" value="1.2"><output id="oRn"></output></label>
+      <label class="ctl">Shot Noise<input type="range" id="sn" min="0" max="1" step="0.01" value="0.2"><output id="oSn"></output></label>
+    </div>
+
+    <div class="panel" id="pLen" hidden>
+      <h3>🔬 Lensless Camera Controls</h3>
+      <label class="ctl">View<select id="view"><option value="lens">Measurement + lens</option><option value="meas">Measurement only</option><option value="rec">Reconstruction only</option></select><output></output></label>
+      <label class="ctl">Mask<select id="mask"><option value="phlat">PhlatCam (contour)</option><option value="diffuser">DiffuserCam (caustic)</option><option value="pin">Pinhole</option></select><output></output></label>
+      <label class="ctl">PSF Spread<input type="range" id="spread" min="0.1" max="1" step="0.05" value="0.4"><output id="oSpread"></output></label>
+      <label class="ctl">Sensor Noise<input type="range" id="lnoise" min="0" max="0.05" step="0.001" value="0.006"><output id="oLnoise"></output></label>
+      <label class="ctl">Regularization<input type="range" id="lam" min="-5" max="-1" step="0.1" value="-3.2"><output id="oLam"></output></label>
+      <label class="ctl">Lens Radius<input type="range" id="rad" min="30" max="240" step="5" value="120"><output id="oRad"></output></label>
+      <p class="hint">The raw lensless measurement is unreadable. Move over the image to see a Wiener-deconvolution reconstruction through the mask's point-spread function.</p>
+    </div>
+    </div>
+  </div>
+</div></header>
+
+<style>
+.card{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+#research h2{margin-bottom:10px}
+.card:first-of-type{border-top:0}
+.card[hidden]{display:none}
+.card.firstvis{border-top:0}
+#projTabs{margin:14px 0 6px}
+.card>.media,.card>.fit{order:-1}
+.fit{align-self:stretch;position:relative;min-height:240px}
+.fit>.in{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px}
+.fit .media{flex:1 1 0;min-height:0;margin:0!important;padding:0!important;display:flex;align-items:center;justify-content:center}
+.fit .media video,.fit .media img{width:100%;height:100%;object-fit:contain;max-width:none!important;margin:0!important}
+.fit .seg,.fit .sub{flex:none;margin:0!important}
+.fit .media.big{flex-grow:1.8}
+.fit .media.duo{flex-direction:column;gap:8px;padding:8px 0!important;background:var(--deep)}
+.fit .media.duo img{flex:1 1 0;min-height:0}
+.fit .media.duo img.a{flex-grow:1.8}
+@media(max-width:640px){.fit .media.duo img{flex:none}}
+@media(min-width:641px){.fit.tall{min-height:400px}.fit.tall.vo{min-height:470px}}
+@media(max-width:640px){.fit{min-height:0}.fit>.in{position:static}.fit .media{flex:none}.fit .media video,.fit .media img{height:auto}}
+@media(max-width:640px){.card{grid-template-columns:minmax(0,1fr)}}
+.media{border-radius:14px;overflow:hidden;background:var(--deep);border:1px solid var(--line)}
+.media video,.media img{width:100%;display:block}
+.kicker{color:var(--pink);font-weight:600;font-size:14px}
+.card h3{font-size:18px;line-height:1.3;margin:2px 0 6px;font-weight:700}
+.card p{margin:0 0 8px;font-size:15px;color:var(--dim);max-width:62ch}
+.card .sub{color:var(--dim);font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:16px;margin:8px 0 10px}
+.stats div{min-width:100px}
+.stats b{display:block;font-size:22px;font-weight:300;color:var(--sky);line-height:1.1}
+.stats span{font-size:14px;color:var(--dim)}
+.links{display:flex;flex-wrap:wrap;gap:14px;font-weight:600;font-size:15px}
+.bars{margin:8px 0}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px;color:var(--dim);margin:6px 0}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--line)}
+.bar i.hi{background:var(--pink)}.bar i.base{background:#e89aa6}
+.bar em{font-style:normal;color:var(--ink);text-align:right}
+.seg{display:flex;gap:6px;margin:10px 0 0}
+.seg button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:600 15px "Courier Prime","Courier New",monospace,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{color:var(--bg);background:var(--sky);border-color:var(--sky)}
+@media(max-width:1000px){.bar{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em}}
+</style>
+<style>
+.affs{margin-top:24px}
+.affs h3{font-size:15px;font-weight:600;color:var(--dim);margin:0 0 12px}
+.affs ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.affs ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}
+.affs li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.affs .lg{height:58px;width:100%;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.affs .lg img{max-height:100%;max-width:min(100%,130px);object-fit:contain;filter:none}
+.affs .lg img[src$="logo_cmu.png"]{filter:none}
+.affs b{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.3}
+.affs span{font-size:12.5px;color:var(--dim);margin-top:3px;line-height:1.35}
+</style>
+<section id="research"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="tabs" role="group" aria-label="Filter projects" id="projTabs"><button data-s="all" aria-pressed="true">All</button><button data-s="done" aria-pressed="false">Completed</button><button data-s="ongoing" aria-pressed="false">Ongoing</button></div>
+
+  <article class="card" data-status="done">
+    <div class="fit tall vo"><div class="in">
+      <div class="media big" style="margin-bottom:12px"><video src="assets/lensless_pipeline.mp4" poster="assets/lensless_pipeline.jpg" autoplay muted loop playsinline aria-label="Animation of the pipeline: lensless simulation, FlatNet reconstruction, SuperPoint-FT distillation, LightGlue matching, pose and trajectory"></video></div>
+      <div class="seg" role="group" aria-label="Scene" id="scSeg" style="margin:0 0 10px"><button data-sc="xyz" aria-pressed="true">fr1_xyz</button><button data-sc="desk" aria-pressed="false">fr1_desk</button></div>
+      <div class="media"><video id="lvid" src="assets/lensless_xyz.mp4" poster="assets/lensless_xyz.jpg" autoplay muted loop playsinline aria-label="TUM fr1_xyz: original frame, lensless measurement, FlatNet reconstruction and visual odometry trajectories"></video></div>
+      <p class="sub" id="lcap" style="margin:6px 0 0">TUM fr1_xyz</p>
+    </div></div>
+    <div>
+      <div class="kicker">Computer Vision project, CMU · Fall 2026</div>
+      <h3>Visual Odometry with lensless cameras</h3>
+      <p>Lensless cameras replace the lens with a thin mask: millimetres thick, cheap and light, ideal for drones, small robots and AR glasses. But every SLAM system assumes sharp images. I simulated PhlatCam video from TUM RGB-D, reconstructed frames with FlatNet, and distilled SuperPoint into a lensless-adapted student (SuperPoint-FT).</p>
+      <div class="seg" role="group" aria-label="Error metric" style="margin:4px 0 10px"><button id="mAte" aria-pressed="true">Trajectory (ATE)</button><button id="mRot" aria-pressed="false">Rotation</button><button id="mDir" aria-pressed="false">Direction</button></div>
+      <div class="bars" id="voBars" aria-label="Trajectory error, lower is better">
+        <div class="bar">Lensless + ORB<i style="width:100%"></i><em>0.365 m</em></div>
+        <div class="bar">Lensless + SuperPoint<i style="width:62%"></i><em>0.228 m</em></div>
+        <div class="bar">Conventional + SuperPoint<i class="base" style="width:48%"></i><em>0.174 m</em></div>
+        <div class="bar"><b style="color:var(--ink)">Lensless + SuperPoint-FT</b><i class="hi" style="width:47%"></i><em>0.170 m</em></div>
+      </div>
+      <p class="sub" id="voSub">Absolute trajectory error, mean over fr1_xyz and fr1_desk (lower is better). Fine-tuning cuts lensless error by 25%, tracks 95% of frames and matches a conventional camera. Simulation only, two sequences.</p>
+      <script>
+      (function(){
+        const rows=[["Lensless + ORB",""],["Lensless + SuperPoint",""],["Conventional + SuperPoint","base"],["Lensless + SuperPoint-FT","hi"]];
+        const M={
+          mAte:{v:[0.365,0.228,0.174,0.170],f:x=>x.toFixed(3)+" m",l:"Trajectory error, lower is better",s:"Absolute trajectory error, mean over fr1_xyz and fr1_desk (lower is better). Fine-tuning cuts lensless error by 25%, tracks 95% of frames and matches a conventional camera. Simulation only, two sequences."},
+          mRot:{v:[2.93,1.71,1.08,1.73],f:x=>x.toFixed(2)+"\u00b0",l:"Rotation error, lower is better",s:"Rotation error per keyframe step, mean over fr1_xyz and fr1_desk (lower is better, scale-free). SuperPoint features cut lensless rotation error from 2.93\u00b0 (ORB) to about 1.7\u00b0; a conventional camera still reaches 1.08\u00b0."},
+          mDir:{v:[39.0,23.3,14.0,22.1],f:x=>x.toFixed(1)+"\u00b0",l:"Direction error, lower is better",s:"Translation-direction error per keyframe step, mean over fr1_xyz and fr1_desk (lower is better, scale-free). Fine-tuning lowers it from 23.3\u00b0 to 22.1\u00b0; a conventional camera reaches 14.0\u00b0, so a gap remains in motion precision."}
+        };
+        const box=document.getElementById('voBars'),sub=document.getElementById('voSub');
+        function show(id){
+          const m=M[id],mx=Math.max(...m.v);
+          box.innerHTML=rows.map(([n,c],i)=>'<div class="bar">'+(c==='hi'?'<b style="color:var(--ink)">'+n+'</b>':n)+'<i'+(c?' class="'+c+'"':'')+' style="width:'+Math.round(100*m.v[i]/mx)+'%"></i><em>'+m.f(m.v[i])+'</em></div>').join('');
+          box.setAttribute('aria-label',m.l);sub.textContent=m.s;
+          for(const k in M)document.getElementById(k).setAttribute('aria-pressed',k===id);
+        }
+        for(const k in M)document.getElementById(k).addEventListener('click',()=>show(k));
+      })();
+      </script>
+    </div>
+  </article>
+
+  <article class="card" data-status="done">
+    <div class="fit tall"><div class="in"><div class="media duo"><img class="a" src="assets/hpf_architecture.gif" alt="HeadPoseFormer pipeline: head-pose context, feature extraction, transformer modelling with a velocity prior, and the pose forecast" loading="lazy"><img src="assets/prediction_demo.gif" alt="HeadPoseFormer forecasting head orientation 200 ms ahead, compared with constant velocity" loading="lazy"></div></div></div>
+    <div>
+      <div class="kicker">9th ABC Challenge by STMicroelectronics<br><b style="color:var(--sky)">🥈 Silver medal</b> · joint 1st for innovation</div>
+      <h3>HeadPoseFormer</h3>
+      <p>A compact transformer that predicts where an XR headset user's head will point 200 ms ahead, so each frame can be drawn for where the head will be. Heading-invariant motion features, 50 ms motion tokens and a learned correction to constant velocity, trained on BOXRR-23 and tested zero-shot on unseen players.</p>
+      <div class="stats"><div><b>4.65°</b><span>error on STMicroelectronics' unseen data</span></div><div><b>1.2 ms</b><span>per window on a Qualcomm NPU</span></div><div><b>~122K</b><span>parameters</span></div></div>
+      <div class="links"><a href="https://headposeformer.github.io">Project page</a><a href="https://github.com/HeadPoseFormer/HeadPoseFormer">Code</a></div>
+    </div>
+  </article>
+
+  <article class="card" data-status="done">
+    <div>
+      <div class="kicker">Machine Learning for Radar, CMU · Fall 2026</div>
+      <h3>Cross-radar hand gesture recognition</h3>
+      <p>Adapted the DI-Gesture recognition model to a new radar (TI AWR1843AOP): collected 750 recordings of six hand gestures and built the radar signal-processing pipeline, from raw I/Q to range-azimuth maps (DRAI), for supervised fine-tuning. A proposed CNN-Mamba network beat the CNN-LSTM baseline on unseen users (macro F1 68.9% vs 61.2%) and on a held-out environment of the MCD gesture dataset, the source radar's data (92.8% vs 91.7%).</p>
+      
+    </div>
+    <div class="fit"><div class="in"><div class="media"><video src="assets/gesture_explainer.mp4" poster="assets/gesture_explainer.jpg" autoplay muted loop playsinline aria-label="Animation: a hand gesture in front of the radar, its range-azimuth maps, and a CNN + Mamba model predicting push"></video></div></div></div>
+  </article>
+
+  <article class="card" data-status="ongoing">
+    <div class="fit"><div class="in"><div class="media"><video src="assets/rephoto_chess.mp4" poster="assets/rephoto_chess.jpg" autoplay muted loop playsinline aria-label="Real versus model-decoded photos during a focus sweep"></video></div></div></div>
+    <div>
+      <div class="kicker">Image Sciences Lab, CMU · Oct 2026 – present</div>
+      <h3>Any-to-any bokeh*</h3>
+      <p>Change a photo's focus and depth of field after it has been captured.</p>
+      <p class="sub">*Work in progress.</p>
+    </div>
+  </article>
+  <script>
+  (function(){
+    const bar=document.getElementById('projTabs'),cards=[...document.querySelectorAll('#research .card')];
+    function show(s){
+      let first=true;
+      for(const c of cards){const on=s==='all'||c.dataset.status===s;c.hidden=!on;c.classList.toggle('firstvis',on&&first);if(on)first=false}
+      for(const b of bar.children)b.setAttribute('aria-pressed',b.dataset.s===s);
+    }
+    bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.s)});
+    show('all');
+  })();
+  </script>
+
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 10px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:600 15px "Courier Prime","Courier New",monospace,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.year{font-size:22px;font-weight:300;color:var(--dim);margin:28px 0 6px}
+.pub{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;padding:18px 0;border-top:1px solid var(--line)}
+.pub.noimg{grid-template-columns:minmax(0,1fr)}
+@media(max-width:640px){.pub{grid-template-columns:minmax(0,1fr)}}
+.pub img,.pub video{width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:#fff}
+.pub h4{margin:0 0 4px;font-size:18px;line-height:1.3}
+.pub .au{color:var(--dim);font-size:15px}.pub .au b{color:var(--ink)}
+.pub .ve{font-size:15px;margin:4px 0 6px}.pub .ve i{color:var(--sky)}
+.pub .aw{color:var(--pink);font-weight:600}
+.pub p{margin:0 0 8px;font-size:15px;color:var(--dim)}
+</style>
+<section id="publications"><div class="wrap">
+  <h2>Publications</h2>
+  <div class="tabs" role="group" aria-label="Filter publications" id="tabs"></div>
+  <div id="pubs"></div>
+</div></section>
+
+<style>
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;margin:26px 0 6px}
+.job h3{font-size:24px;font-weight:600}.job .when{color:var(--dim)}
+.job .what{grid-column:1/-1;color:var(--dim)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+@media(max-width:900px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{background:var(--deep);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tile img{width:100%;display:block}
+.tile div{padding:14px 16px 18px}
+.tile h4{margin:0 0 6px;font-size:18px}
+.tile p{margin:0 0 10px;font-size:15px;color:var(--dim)}
+.tile b.big{display:block;color:var(--pink);font-size:22px;font-weight:600;line-height:1.2}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+@media(max-width:700px){.edu{grid-template-columns:minmax(0,1fr)}}
+.edu div{border-left:3px solid var(--sky);padding:4px 16px}
+.edu h4{margin:0;font-size:18px}.edu p{margin:2px 0;color:var(--dim);font-size:15px}
+</style>
+<section id="experience"><div class="wrap">
+  <h2>Industry experience</h2>
+  <div class="job"><h3>Hewlett Packard Enterprise · Data Scientist</h3><span class="when">Aug 2023 – Jul 2026</span><span class="what">Developed applied ML solutions to enhance supply-chain security and enable data-driven decision making. Led initiatives from data curation to ML modeling, and PoCs to deployment.</span></div>
+  <div class="tiles">
+    <div class="tile"><video src="assets/inspection.mp4" poster="assets/inspection.jpg" autoplay muted loop playsinline style="width:100%;display:block" aria-label="Animation: an AOI camera photographs each board on the factory line, anomaly detection compares it with a known-good reference, issues are classified as quality issues or tampering, and the results drive data-driven decisions"></video><div><h4>Inspection AI</h4><p>Industrial inspection for printed circuit boards: catching quality issues and tampering on the factory line before boards ship, by comparing each board against a known-good reference.</p></div></div>
+    <div class="tile"><video src="assets/counterfeit.mp4" poster="assets/counterfeit.jpg" autoplay muted loop playsinline style="width:100%;display:block" aria-label="Animation: product photos taken by service engineers and factory scrap sheets are gathered, YOLO and SAM2 detect and segment the security label on a drive, OCR and a VLM read its codes and barcodes and check them against the database, and mismatches are recommended for investigation"></video><div><h4>Anti-Counterfeit Crawler</h4><p>Detects and segments security labels on SSD/HDD products, in photos taken by service engineers and scrap sheets at factories, with YOLO + SAM2, reads part numbers, factory codes, label versions and barcodes with OCR and VLMs, and verifies them against the product database, recommending mismatches for investigation. Work submitted to IEEE Transactions on Information Forensics and Security.</p></div></div>
+    <div class="tile"><img src="assets/resolve.gif" alt="Animation of retrieval-augmented case resolution" loading="lazy"><div><h4>Resolve Assist AI</h4><p>Developed an LLM assistant that searches ~3 years of closed support cases and ranks likely resolutions from the top-k matches.</p></div></div>
+  </div>
+
+  <h2 style="margin-top:56px">Education</h2>
+  <div class="edu">
+    <div><h4>Carnegie Mellon University</h4><p>M.S. in Electrical and Computer Engineering · expected Dec 2027</p><p><b>Fall 2026:</b> Introduction to Machine Learning, Computer Vision, Special Topics in Embedded Systems: Machine Learning for Radar</p><p><b>Spring 2027:</b> Physics-Based Rendering, Visual Learning and Recognition, Autonomous Driving, Special Topics: Application of AI and ML Methods for Modern Manufacturing</p></div>
+    <div><h4>PSG College of Technology</h4><p>B.E. in Instrumentation and Control Engineering · 2019 – 2023</p><p>CGPA 8.7/10 · Best Thesis Award · Class representative for two consecutive years</p></div>
+  </div>
+</div></section>
+
+<style>
+.news{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.news li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.news time{color:var(--sky);font-weight:600}
+</style>
+<section id="news"><div class="wrap">
+  <h2>News</h2>
+  <ul class="news">
+    <li><time>Dec 2026</time><span>🥈 <b>HeadPoseFormer</b> placed 2nd overall and joint 1st for innovation at the 9th ABC Challenge; paper in the <i>International Journal of Activity and Behavior Computing</i>.</span></li>
+    <li><time>Oct 2026</time><span>📷 Joined the <b>Image Sciences Lab</b> at CMU as a Graduate Research Assistant.</span></li>
+    <li><time>Fall 2026</time><span>🎓 Started my M.S. in Electrical and Computer Engineering at <b>Carnegie Mellon University</b>.</span></li>
+    <li><time>2025</time><span>🎉 Two papers at <b>Interspeech 2025</b> and one at <b>SLaTE 2025</b>.</span></li>
+  </ul>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:56px 0 40px;background:var(--deep)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}
+footer h2{margin-bottom:10px}
+footer p{margin:0;color:var(--dim)}
+footer .small{font-size:14px}
+</style>
+<footer id="contact"><div class="wrap">
+  <div><h2>Get in touch</h2><p>Email: <a href="mailto:uyanaman@andrew.cmu.edu">uyanaman@andrew.cmu.edu</a> · Pittsburgh, PA</p></div>
+  <p class="small">© 2026 Upendra Yanamandra</p>
+</div></footer>
+
+<script>
+{
+/* ---------------- publications ---------------- */
+const pubs=[
+ {y:2026,t:"HeadPoseFormer: A 122k-Parameter Motion-Token Transformer for Zero-Shot Head-Pose Prediction on XR Edge Devices",a:"C. Peshin*, <b>U. Yanamandra Seetharaman*</b>, A. Namboodiri, D. Jain",v:"International Journal of Activity and Behavior Computing (9th ABC Challenge), 2026",aw:"🥈 2nd overall · joint 1st for innovation",vid:"hpf_head",tags:["sel","xr"],l:[["Project page","https://headposeformer.github.io"],["Code","https://github.com/HeadPoseFormer/HeadPoseFormer"]]},
+ {y:2025,t:"Comparison of Acoustic and Textual Features for Dysarthria Severity Classification in Amyotrophic Lateral Sclerosis",a:"<b>U. Vishwanath</b>, T. Bhattacharjee, Deekshitha G, S. Udupa, K. C. V. Thirumala, M. Keerthipriya, D. Chikktimmegowda, D. Baskar, Y. Belur, S. Vengalil, A. Nalini, P. K. Ghosh",v:"Interspeech 2025",vid:"dysarthria_explainer",tags:["sel","sp"],l:[["Paper","https://www.isca-archive.org/interspeech_2025/ys25_interspeech.html"]]},
+ {y:2025,t:"SupraDoRAL: Automatic Word Prominence Detection Using Suprasegmental Dependencies of Representations with Acoustic and Linguistic Context",a:"J. Mallela, <b>U. Vishwanath</b>, S. B. Rangavajjala, B. Bhatt, C. Yarra",v:"Interspeech 2025",aw:"🏆 From the winning IASNLP 2024 Hackathon project",vid:"supradoral_explainer",tags:["sel","sp"],l:[["Paper","https://www.isca-archive.org/interspeech_2025/mallela25_interspeech.html"]]},
+ {y:2025,t:"Uncovering Lexical Stress Patterns: A Layered Analysis of Self-Supervised Representations for Automatic Syllable Stress Detection",a:"J. Mallela, <b>U. Vishwanath</b>, P. Soundaraj, C. Yarra",v:"SLaTE 2025",d:"A layer-by-layer analysis of which self-supervised speech representations best capture syllable stress.",tags:["sp"],l:[["Paper","https://www.isca-archive.org/slate_2025/mallela25_slate.pdf"]]},
+ {y:2023,t:"A Generalized Classification Framework for Power Quality Disturbances Based on Synchrosqueezed Wavelet Transform and Convolutional Neural Networks",a:"<b>U. Vishwanath</b>, S. Esakkirajan, B. Keerthiveena, R. B. Pachori",v:"IEEE Transactions on Instrumentation and Measurement, 2023",vid:"powerq_explainer",tags:["sel","sig"],l:[["Paper","https://ieeexplore.ieee.org/document/10229233"]]}
+];
+const tabs=[["sel","Selected"],["all","All"],["xr","XR / AR / VR"],["sp","Speech"],["sig","MLSP"]];
+const tabEl=document.getElementById('tabs'),pubEl=document.getElementById('pubs');
+let cur='sel';
+function drawPubs(){
+  tabEl.innerHTML=tabs.map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');
+  const list=pubs.filter(p=>cur==='all'||p.tags.includes(cur));
+  let html='',yr=0;
+  for(const p of list){
+    if(p.y!==yr){yr=p.y;html+=`<div class="year">${yr}</div>`}
+    const m=p.vid?`<video src="assets/${p.vid}.mp4" poster="assets/${p.vid}.jpg" autoplay muted loop playsinline aria-label="${p.t}"></video>`:p.img?`<img src="assets/${p.img}" alt="" loading="lazy">`:'';
+    html+=`<div class="pub${m?'':' noimg'}">${m}<div><h4>${p.t}</h4><div class="au">${p.a}</div><div class="ve"><i>${p.v}</i>${p.aw?` · <span class="aw">${p.aw}</span>`:''}</div>${p.d?`<p>${p.d}</p>`:''}<div class="links">${p.l.map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}</div></div></div>`;
+  }
+  pubEl.innerHTML=html;
+}
+tabEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;drawPubs()}});
+drawPubs();
+
+/* ---------------- lensless video switch ---------------- */
+{
+  const seg=document.getElementById('scSeg'),vid=document.getElementById('lvid'),cap=document.getElementById('lcap');
+  seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.sc;
+    for(const x of seg.children)x.setAttribute('aria-pressed',x===b);
+    vid.poster=`assets/lensless_${k}.jpg`;vid.src=`assets/lensless_${k}.mp4`;
+    vid.setAttribute('aria-label',`TUM fr1_${k}: original frame, lensless measurement, FlatNet reconstruction and visual odometry trajectories`);
+    cap.textContent=`TUM fr1_${k}`;vid.play().catch(()=>{});});
+}
+
+
+/* ---------------- camera simulator ---------------- */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d',{willReadFrequently:true});
+const IW=288,IH=384,N=512,OX=(N-IW)/2,OY=(N-IH)/2;
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mode='vis',base=null,meas=null,recon=null,psfImg=null,lens={x:IW/2,y:IH/2,hover:false},t0=performance.now();
+
+// gaussian table for fast noise
+const G=new Float32Array(1<<16);
+for(let i=0;i<G.length;i+=2){const u=Math.random()||1e-9,v=Math.random(),r=Math.sqrt(-2*Math.log(u));G[i]=r*Math.cos(2*Math.PI*v);G[i+1]=r*Math.sin(2*Math.PI*v)}
+
+// --- FFT (radix-2, size N) ---
+const LOG=Math.log2(N),rev=new Uint32Array(N),cs=new Float32Array(N/2),sn=new Float32Array(N/2);
+for(let i=0;i<N;i++){let r=0;for(let b=0;b<LOG;b++)r|=((i>>b)&1)<<(LOG-1-b);rev[i]=r}
+for(let i=0;i<N/2;i++){cs[i]=Math.cos(2*Math.PI*i/N);sn[i]=-Math.sin(2*Math.PI*i/N)}
+const tr=new Float32Array(N),ti=new Float32Array(N);
+function fft1(re,im,inv){
+  for(let i=0;i<N;i++){const j=rev[i];if(j>i){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+  for(let s=2;s<=N;s<<=1){const h=s>>1,st=N/s;
+    for(let k=0;k<N;k+=s)for(let j=0;j<h;j++){
+      const c=cs[j*st],w=inv?-sn[j*st]:sn[j*st],a=k+j,b=a+h;
+      const xr=re[b]*c-im[b]*w,xi=re[b]*w+im[b]*c;
+      re[b]=re[a]-xr;im[b]=im[a]-xi;re[a]+=xr;im[a]+=xi}}
+}
+function fft2(re,im,inv){
+  for(let y=0;y<N;y++){const o=y*N;for(let x=0;x<N;x++){tr[x]=re[o+x];ti[x]=im[o+x]}fft1(tr,ti,inv);for(let x=0;x<N;x++){re[o+x]=tr[x];im[o+x]=ti[x]}}
+  for(let x=0;x<N;x++){for(let y=0;y<N;y++){tr[y]=re[y*N+x];ti[y]=im[y*N+x]}fft1(tr,ti,inv);for(let y=0;y<N;y++){re[y*N+x]=tr[y];im[y*N+x]=ti[y]}}
+  if(inv){const s=1/(N*N);for(let i=0;i<N*N;i++){re[i]*=s;im[i]*=s}}
+}
+
+// --- smooth random field (bilinear from coarse grid) ---
+function smooth(R,g,seed){
+  let s=seed;const rnd=()=>((s=(s*16807)%2147483647)/2147483647);
+  const c=new Float32Array((g+1)*(g+1)).map(()=>rnd()*2-1),f=new Float32Array(R*R);
+  for(let y=0;y<R;y++)for(let x=0;x<R;x++){
+    const gx=x/R*g,gy=y/R*g,ix=gx|0,iy=gy|0,fx=gx-ix,fy=gy-iy,sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy);
+    const a=c[iy*(g+1)+ix],b=c[iy*(g+1)+ix+1],d=c[(iy+1)*(g+1)+ix],e=c[(iy+1)*(g+1)+ix+1];
+    f[y*R+x]=(a*(1-sx)+b*sx)*(1-sy)+(d*(1-sx)+e*sx)*sy}
+  return f;
+}
+
+// --- point-spread functions (centered in an N x N grid) ---
+function makePSF(kind,spread){
+  const p=new Float32Array(N*N),R=Math.round(24+spread*190),c=N/2;
+  if(kind==='pin'){const r=1.5+spread*2;for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++)if(x*x+y*y<=r*r)p[(c+y)*N+c+x]=1}
+  else if(kind==='phlat'){
+    const D=2*R,f=smooth(D,10,7);
+    for(let y=1;y<D-1;y++)for(let x=1;x<D-1;x++){
+      const dx=x-R,dy=y-R;if(dx*dx+dy*dy>R*R)continue;
+      const v=f[y*D+x];if((v>0)!==(f[y*D+x+1]>0)||(v>0)!==(f[(y+1)*D+x]>0))p[(c+dy)*N+c+dx]+=1}
+  }else{
+    const D=2*R,h=smooth(D,7,11),k=R*0.9;
+    for(let y=1;y<D-1;y+=0.5)for(let x=1;x<D-1;x+=0.5){
+      const xi=x|0,yi=y|0,dx0=x-R,dy0=y-R;if(dx0*dx0+dy0*dy0>R*R)continue;
+      const gx=(h[yi*D+xi+1]-h[yi*D+xi-1])*D/2,gy=(h[(yi+1)*D+xi]-h[(yi-1)*D+xi])*D/2;
+      const px=Math.round(dx0+gx*k/10),py=Math.round(dy0+gy*k/10);
+      if(Math.abs(px)<N/2-1&&Math.abs(py)<N/2-1)p[(c+py)*N+c+px]+=1}
+  }
+  let s=0;for(const v of p)s+=v;for(let i=0;i<p.length;i++)p[i]/=s||1;
+  return {p,R};
+}
+
+function loadBase(){
+  return new Promise(res=>{const im=new Image();im.onload=()=>{
+    const o=document.createElement('canvas');o.width=IW;o.height=IH;const oc=o.getContext('2d');oc.drawImage(im,0,0,IW,IH);
+    base=oc.getImageData(0,0,IW,IH);res()};im.src='assets/hero.jpg'});
+}
+
+// --- lensless forward model + Wiener reconstruction ---
+let job=0;
+function computeLensless(){
+  const my=++job;$('busy').textContent='computing…';
+  setTimeout(()=>{ if(my!==job)return;
+    const {p,R}=makePSF($('mask').value,+$('spread').value),noise=+$('lnoise').value,lam=10**+$('lam').value;
+    const hr=new Float32Array(N*N),hi=new Float32Array(N*N);
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++)hr[((y+N/2)%N)*N+((x+N/2)%N)]=p[y*N+x];
+    fft2(hr,hi,false);
+    const M=[],Rc=[];let mx=0;
+    for(let ch=0;ch<3;ch++){
+      const re=new Float32Array(N*N),im=new Float32Array(N*N);
+      for(let y=0;y<IH;y++)for(let x=0;x<IW;x++)re[(y+OY)*N+x+OX]=base.data[(y*IW+x)*4+ch]/255;
+      fft2(re,im,false);
+      for(let i=0;i<N*N;i++){const a=re[i],b=im[i];re[i]=a*hr[i]-b*hi[i];im[i]=a*hi[i]+b*hr[i]}
+      fft2(re,im,true);
+      for(let i=0;i<N*N;i++){const u=Math.random()||1e-9;re[i]+=noise*Math.sqrt(-2*Math.log(u))*Math.cos(6.283185*Math.random());im[i]=0;if(re[i]>mx)mx=re[i]}
+      M.push(re.slice());
+      fft2(re,im,false);
+      for(let i=0;i<N*N;i++){const a=re[i],b=im[i],d=hr[i]*hr[i]+hi[i]*hi[i]+lam;re[i]=(a*hr[i]+b*hi[i])/d;im[i]=(b*hr[i]-a*hi[i])/d}
+      fft2(re,im,true);Rc.push(re);
+    }
+    meas=new ImageData(IW,IH);recon=new ImageData(IW,IH);
+    for(let y=0;y<IH;y++)for(let x=0;x<IW;x++){const i=(y+OY)*N+x+OX,o=(y*IW+x)*4;
+      for(let ch=0;ch<3;ch++){meas.data[o+ch]=Math.min(255,Math.max(0,M[ch][i]/mx*255));recon.data[o+ch]=Math.min(255,Math.max(0,Rc[ch][i]*255))}
+      meas.data[o+3]=recon.data[o+3]=255}
+    // PSF inset
+    const S=72,ps=new ImageData(S,S);let pm=0;const span=Math.max(R,8)*1.1;
+    const samp=(x,y)=>{const sx=Math.round(N/2+(x/S*2-1)*span),sy=Math.round(N/2+(y/S*2-1)*span);let v=0;for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++)v+=p[(sy+j)*N+sx+k]||0;return v};
+    const vals=new Float32Array(S*S);for(let y=0;y<S;y++)for(let x=0;x<S;x++){vals[y*S+x]=samp(x,y);pm=Math.max(pm,vals[y*S+x])}
+    for(let i=0;i<S*S;i++){const v=Math.min(255,Math.sqrt(vals[i]/pm)*255);ps.data[i*4]=v;ps.data[i*4+1]=v;ps.data[i*4+2]=v;ps.data[i*4+3]=255}
+    psfImg=ps;$('busy').textContent='';
+  },30);
+}
+
+// --- visible camera noise model ---
+const frame=new ImageData(IW,IH);
+function drawVisible(){
+  const e=+$('exp').value,iso=+$('iso').value,rn=+$('rn').value,sh=+$('sn').value,b=(e/28)*(iso/100);
+  const d=base.data,o=frame.data;let k=reduce?0:(Math.random()*65536)|0;
+  for(let i=0;i<d.length;i+=4){
+    for(let c=0;c<3;c++){const s=d[i+c]/255*b;
+      const v=s+sh*Math.sqrt(s>0?s:0)*G[(k++)&65535]*0.35+rn*(iso/100)*G[(k+=7)&65535]*0.012;
+      o[i+c]=v<0?0:v>1?255:v*255}
+    o[i+3]=255}
+  ctx.putImageData(frame,0,0);
+  $('tag').textContent=`RGB · ${e} ms · ISO ${iso}`;
+}
+const off=document.createElement('canvas');off.width=IW;off.height=IH;const octx=off.getContext('2d');
+function drawLensless(t){
+  if(!meas){ctx.fillStyle='#000';ctx.fillRect(0,0,IW,IH);return}
+  const view=$('view').value;
+  if(view==='rec'){ctx.putImageData(recon,0,0);$('tag').textContent='Wiener reconstruction';return}
+  ctx.putImageData(meas,0,0);
+  if(view==='meas'){$('tag').textContent='raw lensless measurement';return}
+  if(!lens.hover&&!reduce){lens.x=IW/2+IW*0.25*Math.sin(t/2100);lens.y=IH*0.42+IH*0.25*Math.sin(t/1300)}
+  const r=+$('rad').value/2;
+  octx.putImageData(recon,0,0);
+  ctx.save();ctx.beginPath();ctx.arc(lens.x,lens.y,r,0,Math.PI*2);ctx.clip();ctx.drawImage(off,0,0);ctx.restore();
+  ctx.strokeStyle='#ff5c8a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(lens.x,lens.y,r,0,Math.PI*2);ctx.stroke();
+  if(psfImg){ctx.putImageData(psfImg,IW-psfImg.width-8,IH-psfImg.height-8);ctx.strokeStyle='#8fd3ff';ctx.lineWidth=1;ctx.strokeRect(IW-psfImg.width-8.5,IH-psfImg.height-8.5,psfImg.width+1,psfImg.height+1);
+    ctx.fillStyle='#8fd3ff';ctx.font='11px "Courier Prime", monospace';ctx.fillText('PSF',IW-psfImg.width-8,IH-psfImg.height-12)}
+  $('tag').textContent='lensless · reconstruction in circle';
+}
+let last=0;
+function loop(t){
+  if(t-last>45&&base){last=t;mode==='vis'?drawVisible():drawLensless(t)}
+  requestAnimationFrame(loop);
+}
+
+// --- controls ---
+const fmt={exp:v=>v+' ms',iso:v=>v,rn:v=>(+v).toFixed(1)+' e⁻',sn:v=>(+v).toFixed(2),spread:v=>(+v).toFixed(2),lnoise:v=>(+v).toFixed(3),lam:v=>'1e'+(+v).toFixed(1),rad:v=>v+' px'};
+const outs={exp:'oExp',iso:'oIso',rn:'oRn',sn:'oSn',spread:'oSpread',lnoise:'oLnoise',lam:'oLam',rad:'oRad'};
+function syncOut(){for(const k in outs)$(outs[k]).textContent=fmt[k]($(k).value)}
+let deb;
+for(const k of ['mask','spread','lnoise','lam'])$(k).addEventListener('input',()=>{syncOut();clearTimeout(deb);deb=setTimeout(computeLensless,140)});
+for(const k of ['exp','iso','rn','sn','rad'])$(k).addEventListener('input',syncOut);
+function preset(v){[$('exp').value,$('iso').value,$('rn').value,$('sn').value]=v;syncOut()}
+$('noisy').onclick=()=>preset([6,1600,6,0.8]);$('clean').onclick=()=>preset([28,100,1.2,0.2]);
+function setMode(m){mode=m;$('mVis').setAttribute('aria-pressed',m==='vis');$('mLen').setAttribute('aria-pressed',m==='len');$('pVis').hidden=m!=='vis';$('pLen').hidden=m!=='len';if(m==='len'&&!meas)computeLensless()}
+$('mVis').onclick=()=>setMode('vis');
+$('pTog').onclick=()=>{const p=$('params'),open=p.hidden;p.hidden=!open;$('pTog').setAttribute('aria-expanded',open);$('pTog').textContent=open?'Hide parameters':'Play with parameters'};$('mLen').onclick=()=>setMode('len');
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();lens.x=(e.clientX-r.left)/r.width*IW;lens.y=(e.clientY-r.top)/r.height*IH;lens.hover=true});
+cv.addEventListener('pointerleave',()=>lens.hover=false);
+syncOut();
+loadBase().then(()=>requestAnimationFrame(loop));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
