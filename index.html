@@ -172,13 +172,13 @@ select{font:16px "Courier Prime","Courier New",monospace,sans-serif;background:v
 
     <div class="panel" id="pLen" hidden>
       <h3>🔬 Lensless Camera Controls</h3>
-      <label class="ctl">View<select id="view"><option value="lens">Measurement + lens</option><option value="meas">Measurement only</option><option value="rec">Reconstruction only</option></select><output></output></label>
+      <label class="ctl">View<select id="view"><option value="meas">Measurement only</option><option value="rec">Reconstruction only</option></select><output></output></label>
       <label class="ctl">Mask<select id="mask"><option value="phlat">PhlatCam (contour)</option><option value="diffuser">DiffuserCam (caustic)</option><option value="pin">Pinhole</option></select><output></output></label>
       <label class="ctl">PSF Spread<input type="range" id="spread" min="0.1" max="1" step="0.05" value="0.4"><output id="oSpread"></output></label>
       <label class="ctl">Sensor Noise<input type="range" id="lnoise" min="0" max="0.05" step="0.001" value="0.006"><output id="oLnoise"></output></label>
       <label class="ctl">Regularization<input type="range" id="lam" min="-5" max="-1" step="0.1" value="-3.2"><output id="oLam"></output></label>
-      <label class="ctl">Lens Radius<input type="range" id="rad" min="30" max="240" step="5" value="120"><output id="oRad"></output></label>
-      <p class="hint">The raw lensless measurement is unreadable. Move over the image to see a Wiener-deconvolution reconstruction through the mask's point-spread function.</p>
+      <label class="ctl" hidden>Lens Radius<input type="range" id="rad" min="30" max="240" step="5" value="120"><output id="oRad"></output></label>
+      <p class="hint">The raw lensless measurement is unreadable. Switch View to Reconstruction to see a Wiener-deconvolution reconstruction through the mask's point-spread function.</p>
     </div>
     </div>
   </div>
