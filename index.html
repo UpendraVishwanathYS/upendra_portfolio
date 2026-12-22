@@ -106,7 +106,7 @@ b.addEventListener('click',()=>{const l=document.body.classList.toggle('light');
 .modes{display:flex;gap:8px;margin-bottom:12px}
 .modes button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font:600 16px "Courier Prime","Courier New",monospace,sans-serif;cursor:pointer}
 .modes button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--bg)}
-.stage{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:3/4;max-width:210px;margin:0 auto}
+.stage{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/3;max-width:100%;margin:0 auto}
 .stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
 .tag{position:absolute;left:10px;top:10px;font-size:13px;background:rgba(0,0,0,.65);padding:3px 10px;border-radius:999px;color:#fff;pointer-events:none}
 .busy{position:absolute;right:10px;top:10px;font-size:13px;color:var(--sky);pointer-events:none}
@@ -157,7 +157,7 @@ select{font:16px "Courier Prime","Courier New",monospace,sans-serif;background:v
       <button id="mVis" aria-pressed="true">👁️ RGB</button>
       <button id="mLen" aria-pressed="false">🔬 Lensless</button>
     </div>
-    <div class="stage"><canvas id="cv" width="288" height="384"></canvas><span class="tag" id="tag">RGB</span><span class="busy" id="busy"></span></div>
+    <div class="stage"><canvas id="cv" width="384" height="288"></canvas><span class="tag" id="tag">RGB</span><span class="busy" id="busy"></span></div>
 
     <button class="ptog" id="pTog" type="button" aria-expanded="false" aria-controls="params">Play with parameters</button>
     <div id="params" hidden>
@@ -167,7 +167,7 @@ select{font:16px "Courier Prime","Courier New",monospace,sans-serif;background:v
       <label class="ctl">Exposure Time<input type="range" id="exp" min="1" max="100" step="1" value="28"><output id="oExp"></output></label>
       <label class="ctl">Gain / ISO<input type="range" id="iso" min="100" max="3200" step="50" value="100"><output id="oIso"></output></label>
       <label class="ctl">Read Noise<input type="range" id="rn" min="0" max="20" step="0.1" value="1.2"><output id="oRn"></output></label>
-      <label class="ctl">Shot Noise<input type="range" id="sn" min="0" max="1" step="0.01" value="0.2"><output id="oSn"></output></label>
+      <label class="ctl">Shot Noise<input type="range" id="sn" min="0" max="1" step="0.01" value="0"><output id="oSn"></output></label>
     </div>
 
     <div class="panel" id="pLen" hidden>
@@ -448,7 +448,7 @@ drawPubs();
 
 /* ---------------- camera simulator ---------------- */
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d',{willReadFrequently:true});
-const IW=288,IH=384,N=512,OX=(N-IW)/2,OY=(N-IH)/2;
+const IW=384,IH=288,N=512,OX=(N-IW)/2,OY=(N-IH)/2;
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let mode='vis',base=null,meas=null,recon=null,psfImg=null,lens={x:IW/2,y:IH/2,hover:false},t0=performance.now();
@@ -510,7 +510,7 @@ function makePSF(kind,spread){
 
 function loadBase(){
   return new Promise(res=>{const im=new Image();im.onload=()=>{
-    const o=document.createElement('canvas');o.width=IW;o.height=IH;const oc=o.getContext('2d');oc.drawImage(im,0,0,IW,IH);
+    const o=document.createElement('canvas');o.width=IW;o.height=IH;const oc=o.getContext('2d');{const s=Math.max(IW/im.width,IH/im.height),sw=IW/s,sh=IH/s;oc.drawImage(im,(im.width-sw)/2,im.height-sh,sw,sh,0,0,IW,IH)}
     base=oc.getImageData(0,0,IW,IH);res()};im.src='assets/hero.jpg'});
 }
 
