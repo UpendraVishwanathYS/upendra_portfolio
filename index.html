@@ -46,13 +46,13 @@ nav .links a:hover{color:var(--pink)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@500&family=Noto+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
-.motto{padding:16px 0 18px;text-align:center}
+.motto{padding:10px 0 12px;text-align:center}
 .motto .rb{height:2px;max-width:520px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--sky) 30%,var(--pink) 70%,transparent)}
-.motto .ta{font:500 clamp(17px,1.9vw,22px)/1.4 "Noto Serif Tamil",serif;color:var(--ink);margin:14px 0 2px}
-.motto .en{font:italic clamp(16px,1.7vw,20px)/1.4 "Noto Serif",Georgia,serif;color:var(--ink);margin:10px 0 2px}
-.motto .by{font:13px/1.4 "Noto Serif",Georgia,serif;color:var(--sky);margin:0}
+.motto .ta{font:500 clamp(14px,1.3vw,16px)/1.4 "Noto Serif Tamil",serif;color:var(--ink);margin:10px 0 1px}
+.motto .en{font:italic clamp(13px,1.2vw,15px)/1.4 "Noto Serif",Georgia,serif;color:var(--ink);margin:6px 0 1px}
+.motto .by{font:11px/1.4 "Noto Serif",Georgia,serif;color:var(--sky);margin:0}
 .motto .by.t{font-family:"Noto Serif Tamil",serif}
-.motto .q{max-width:620px;margin:0 auto 14px}
+.motto .q{max-width:520px;margin:0 auto 10px}
 .motto .q .by{text-align:right}
 </style>
 <div class="motto" lang="ta"><div class="wrap">
@@ -60,14 +60,14 @@ nav .links a:hover{color:var(--pink)}
   <div class="q">
     <p class="ta">யாதும் ஊரே யாவரும் கேளிர்.</p>
     <p class="by t">— கணியன் பூங்குன்றனார், புறநானூறு 192</p>
-    <p class="en" lang="en">To us all towns are one, all men our kin.</p>
+    <p class="en" lang="en">To us all towns are one, all people our kin.</p>
     <p class="by" lang="en">— Kaṇiyaṉ Pūṅguṉṟaṉār, Puṟanāṉūṟu (“400 Poems of the Puram”) 192</p>
   </div>
   <div class="rb"></div>
 </div></div>
 <nav><div class="wrap">
   <a class="me" href="#home">About me</a>
-  <div class="links"><a href="#research">Projects</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#news">News</a><a href="assets/cv.pdf">CV</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#research">Projects</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#news">Milestones</a><a href="assets/cv.pdf">CV</a><a href="#contact">Contact</a></div>
   <button class="theme" id="themeBtn" type="button" aria-label="Switch between dark and bright mode">Bright</button>
 </div></nav>
 <script>
@@ -77,9 +77,9 @@ b.addEventListener('click',()=>{const l=document.body.classList.toggle('light');
 
 <style>
 .hero{padding:40px 0 56px;border:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);grid-template-areas:"cam top" "cam bio";grid-template-rows:auto 1fr;column-gap:44px;align-items:start}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);grid-template-areas:"cam top" "cam bio";grid-template-rows:auto 1fr;column-gap:44px;align-items:start}
 .top{grid-area:top}.bioc{grid-area:bio}.cam{grid-area:cam}
-@media(max-width:900px){.hero .wrap{column-gap:24px;grid-template-columns:minmax(0,270px) minmax(0,1fr)}.cam{padding:12px}.cam .ctl{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.5em;gap:8px;font-size:14px}}
+@media(max-width:900px){.hero .wrap{column-gap:24px;grid-template-columns:minmax(0,320px) minmax(0,1fr)}.cam{padding:12px}.cam .ctl{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.5em;gap:8px;font-size:14px}}
 @media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "cam" "bio"}.cam{margin:0 auto 28px;width:100%;max-width:460px}}
 .hero h1{font-size:clamp(38px,5.4vw,58px);font-weight:300;letter-spacing:-.02em;margin-top:8px}
 .role{color:var(--dim);font-size:18px;margin:14px 0 22px}
@@ -138,7 +138,7 @@ select{font:16px "Courier Prime","Courier New",monospace,sans-serif;background:v
   </div>
   <div class="bioc">
     <div class="bio">
-      <p>I am an M.S. student in <a href="https://www.ece.cmu.edu">Electrical and Computer Engineering</a> at Carnegie Mellon University, and a Graduate Research Assistant in the <a href="https://users.ece.cmu.edu/~saswin/">Image Sciences Lab</a> advised by <a href="https://users.ece.cmu.edu/~saswin/"> Prof. Aswin C. Sankaranarayanan</a>.</p>
+      <p>I am an M.S. student in <a href="https://www.ece.cmu.edu">Electrical and Computer Engineering</a> at Carnegie Mellon University, and a Graduate Research Assistant in the <a href="https://users.ece.cmu.edu/~saswin/">Image Sciences Lab</a> advised by <a href="https://users.ece.cmu.edu/~saswin/">Prof. Aswin C. Sankaranarayanan</a>.</p>
       <p>I'm broadly interested in applied machine learning, optics, computer vision and signal processing, with applications in robotics, extended reality (XR), digital imaging, healthcare, autonomous driving and manufacturing. My work spans applying ML to modalities like images, speech and language, and RF/radar signals. I also enjoy exploring different sensors, signals and systems, such as event cameras, SPADs, light field cameras and acoustic sensors.</p>
       <p>Previously, I spent three years as a Data Scientist at <a href="https://www.hpe.com">Hewlett Packard Enterprise</a>, building computer vision systems to enhance supply-chain security. I spent summer '22 at the <a href="https://iisc.ac.in">Indian Institute of Science</a>, where I worked with <a href="https://ee.iisc.ac.in/prasanta-kumar-ghosh/">Prof. Prasanta Kumar Ghosh</a> on dysarthric speech information processing. For my undergraduate thesis, I was advised by <a href="https://scholar.google.com/citations?user=fEOnODMAAAAJ&amp;hl=en">Prof. S. Esakkirajan</a> and <a href="https://people.iiti.ac.in/~pachori/">Prof. Ram Bilas Pachori</a> on applications of time-frequency analysis in electrical power systems.</p>
     </div>
@@ -387,7 +387,7 @@ select{font:16px "Courier Prime","Courier New",monospace,sans-serif;background:v
 .news time{color:var(--sky);font-weight:600}
 </style>
 <section id="news"><div class="wrap">
-  <h2>News</h2>
+  <h2>Milestones</h2>
   <ul class="news">
     <li><time>Dec 2026</time><span>🥈 <b>HeadPoseFormer</b> placed 2nd overall and joint 1st for innovation at the 9th ABC Challenge; paper in the <i>International Journal of Activity and Behavior Computing</i>.</span></li>
     <li><time>Oct 2026</time><span>📷 Joined the <b>Image Sciences Lab</b> at CMU as a Graduate Research Assistant.</span></li>
